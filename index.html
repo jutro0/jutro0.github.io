@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mldeath - chat</title>
+    <title>Legends - chat</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -63,7 +63,7 @@
 </head>
 <body>
 
-<div class="header-text">mldeath</div>
+<div class="header-text">Legends</div>
 
 <div class="login-container" id="loginForm">
     <h3>Podaj hasło, aby uzyskać dostęp</h3>
@@ -74,15 +74,16 @@
 </div>
 
 <div id="chatBox">
-    <iframe src="https://chatango.com" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+    <!-- Nowy, zaktualizowany adres Twojego czatu Chatango -->
+    <iframe src="https://legendsdontdie.chatango.com/" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
 </div>
 
 <script>
-// Licznik błędnych prób logowania
 let bledneProby = 0;
 
 function checkPassword() {
-    const poprawneHaslo = "Legends-Dont-Die"; 
+    // Nowe hasło uwzględniające apostrof
+    const poprawneHaslo = "Legends-Can't-Die"; 
 
     const passwordInput = document.getElementById("passwordInput");
     const wpisaneHaslo = passwordInput.value;
@@ -94,14 +95,12 @@ function checkPassword() {
         loginForm.style.display = "none"; 
         chatBox.style.display = "block";  
     } else {
-        bledneProby++; // Zwiększ licznik błędów o 1
+        bledneProby++; 
         
         if (bledneProby >= 3) {
             alert("Zbyt wiele nieudanych prób! Zostajesz przekierowany.");
-            // Adres, na który użytkownik zostanie wyrzucony (możesz zmienić na inny)
             window.location.href = "https://google.com"; 
         } else {
-            // Informacja o pozostałych próbach
             const pozostaleProby = 3 - bledneProby;
             errorDiv.textContent = `Błędne hasło! Pozostało prób: ${pozostaleProby}.`;
             passwordInput.value = ""; 
