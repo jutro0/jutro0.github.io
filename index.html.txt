@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mldeath - chat</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111111;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+        .login-container {
+            background: #222222;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        input[type="password"] {
+            padding: 10px;
+            width: 200px;
+            margin-bottom: 15px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #ff5722;
+        }
+        .error {
+            color: #ff3333;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        #chatBox {
+            display: none;
+            width: 100%;
+            max-width: 800px; 
+            height: 500px;    
+        }
+        .header-text {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-text">mldeath</div>
+
+<div class="login-container" id="loginForm">
+    <h3>Podaj hasło, aby uzyskać dostęp</h3>
+    <input type="password" id="passwordInput" placeholder="Wpisz hasło">
+    <br>
+    <button onclick="checkPassword()">Wejdź</button>
+    <div id="errorMessage" class="error"></div>
+</div>
+
+<div id="chatBox">
+    <iframe src="https://chatango.com" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+</div>
+
+<script>
+// Licznik błędnych prób logowania
+let bledneProby = 0;
+
+function checkPassword() {
+    const poprawneHaslo = "Legends-Dont-Die"; 
+
+    const passwordInput = document.getElementById("passwordInput");
+    const wpisaneHaslo = passwordInput.value;
+    const errorDiv = document.getElementById("errorMessage");
+    const loginForm = document.getElementById("loginForm");
+    const chatBox = document.getElementById("chatBox");
+
+    if (wpisaneHaslo === poprawneHaslo) {
+        loginForm.style.display = "none"; 
+        chatBox.style.display = "block";  
+    } else {
+        bledneProby++; // Zwiększ licznik błędów o 1
+        
+        if (bledneProby >= 3) {
+            alert("Zbyt wiele nieudanych prób! Zostajesz przekierowany.");
+            // Adres, na który użytkownik zostanie wyrzucony (możesz zmienić na inny)
+            window.location.href = "https://google.com"; 
+        } else {
+            // Informacja o pozostałych próbach
+            const pozostaleProby = 3 - bledneProby;
+            errorDiv.textContent = `Błędne hasło! Pozostało prób: ${pozostaleProby}.`;
+            passwordInput.value = ""; 
+            passwordInput.focus();    
+        }
+    }
+}
+
+document.getElementById("passwordInput").addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+});
+</script>
+
+</body>
+</html>
