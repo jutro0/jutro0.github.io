@@ -3,116 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LegendsNeverDie - chat</title>
+    <title>Zabezpieczona Strona</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #111111;
+            background-color: #1a1a1a;
             color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            flex-direction: column;
+            overflow: hidden;
         }
+        /* Styl okna logowania */
         .login-container {
-            background: #222222;
+            background: #2a2a2a;
             padding: 30px;
             border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
             text-align: center;
+            max-width: 400px;
+            width: 100%;
+            z-index: 10;
         }
         input[type="password"] {
+            width: 80%;
             padding: 10px;
-            width: 200px;
-            margin-bottom: 15px;
+            margin: 15px 0;
             border: 1px solid #444;
             background-color: #333;
-            color: white;
+            color: #fff;
             border-radius: 4px;
+            font-size: 16px;
+            text-align: center;
         }
         button {
-            padding: 10px 20px;
-            background-color: #ff4500;
+            background-color: #ff4757;
             color: white;
             border: none;
+            padding: 10px 20px;
+            font-size: 16px;
             border-radius: 4px;
             cursor: pointer;
-            font-weight: bold;
+            transition: background 0.2s;
         }
         button:hover {
-            background-color: #ff5722;
+            background-color: #e84118;
         }
         .error {
-            color: #ff3333;
+            color: #ff6b6b;
             margin-top: 10px;
-            font-size: 14px;
-        }
-        #chatBox {
             display: none;
-            width: 100%;
-            max-width: 800px; 
-            height: 500px;    
         }
-        .header-text {
-            margin-bottom: 20px;
-            font-size: 24px;
+        /* Mniejsze okno dla domeny Chatango - domyślnie ukryte */
+        .chat-wrapper {
+            display: none;
+            position: absolute;
+            width: 90%;
+            max-width: 600px; /* Szerokość mniejszego okna */
+            height: 75vh;     /* Wysokość mniejszego okna */
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            overflow: hidden;
+            border: 2px solid #ff4757;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
         }
     </style>
 </head>
 <body>
 
-<div class="header-text">LegendsNeverDie</div>
-
-<div class="login-container" id="loginForm">
-    <h3>Podaj hasło, aby uzyskać dostęp</h3>
-    <input type="password" id="passwordInput" placeholder="Wpisz hasło">
+<!-- Kontener Logowania -->
+<div class="login-container" id="loginBox">
+    <h2>Wymagany Dostęp</h2>
+    <p>Wprowadź hasło, aby otworzyć czat.</p>
+    <input type="password" id="passwordField" placeholder="Wpisz hasło..." onkeydown="if(event.key === 'Enter') checkPassword()">
     <br>
     <button onclick="checkPassword()">Wejdź</button>
-    <div id="errorMessage" class="error"></div>
+    <div class="error" id="errorMessage">Niepoprawne hasło!</div>
 </div>
 
-<div id="chatBox">
-    <iframe src="https://legendsdontdie.chatango.com/" width="100%" height="100%" frameborder="0" scrolling="no"></iframe>
+<!-- Ukryte mniejsze okno z Chatango -->
+<div class="chat-wrapper" id="chatBox">
+    <iframe src="https://legendsdontdie.chatango.com/" allow="autoplay"></iframe>
 </div>
 
 <script>
-let bledneProby = 0;
+    function checkPassword() {
+        const password = document.getElementById("passwordField").value;
+        const errorDiv = document.getElementById("errorMessage");
+        const loginBox = document.getElementById("loginBox");
+        const chatBox = document.getElementById("chatBox");
 
-function checkPassword() {
-    // Nowe, krótkie hasło
-    const poprawneHaslo = "LCD"; 
-
-    const passwordInput = document.getElementById("passwordInput");
-    const wpisaneHaslo = passwordInput.value;
-    const errorDiv = document.getElementById("errorMessage");
-    const loginForm = document.getElementById("loginForm");
-    const chatBox = document.getElementById("chatBox");
-
-    if (wpisaneHaslo === poprawneHaslo) {
-        loginForm.style.display = "none"; 
-        chatBox.style.display = "block";  
-    } else {
-        bledneProby++; 
-        
-        if (bledneProby >= 3) {
-            alert("Zbyt wiele nieudanych prób! Zostajesz przekierowany.");
-            window.location.href = "https://google.com"; 
+        // Sprawdzenie sztywnego hasła LNCD
+        if (password === "LNCD") {
+            errorDiv.style.display = "none";
+            loginBox.style.display = "none"; // Ukrywa panel logowania
+            chatBox.style.display = "block"; // Pokazuje mniejsze okno z domeną Chatango
         } else {
-            const pozostaleProby = 3 - bledneProby;
-            errorDiv.textContent = `Błędne hasło! Pozostało prób: ${pozostaleProby}.`;
-            passwordInput.value = ""; 
-            passwordInput.focus();    
+            errorDiv.style.display = "block"; // Pokazuje błąd
+            document.getElementById("passwordField").value = ""; // Czyści pole
         }
     }
-}
-
-document.getElementById("passwordInput").addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        checkPassword();
-    }
-});
 </script>
 
 </body>
